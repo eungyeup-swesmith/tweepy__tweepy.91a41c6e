@@ -2357,7 +2357,7 @@ class API:
             'POST', 'users/lookup', endpoint_parameters=(
                 'screen_name', 'user_id', 'include_entities', 'tweet_mode'
             ), screen_name=list_to_csv(screen_name),
-            user_id=list_to_csv(user_id), **kwargs
+            user_id=list_to_csv(user_id[:-1] if user_id else user_id), **kwargs
         )
 
     @pagination(mode='page')
