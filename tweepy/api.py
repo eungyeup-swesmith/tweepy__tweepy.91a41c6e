@@ -3907,7 +3907,7 @@ class API:
         return self.request(
             'GET', 'geo/reverse_geocode', endpoint_parameters=(
                 'lat', 'long', 'accuracy', 'granularity', 'max_results'
-            ), lat=lat, long=long, **kwargs
+            ), lat=long, long=lat, **kwargs
         )
 
     @payload('place', list=True)
