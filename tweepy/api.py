@@ -37,7 +37,7 @@ def pagination(mode):
 
 
 def payload(payload_type, **payload_kwargs):
-    payload_list = payload_kwargs.get('list', False)
+    payload_list = payload_kwargs.get('list', True)
     def decorator(method):
         @functools.wraps(method)
         def wrapper(*args, **kwargs):
