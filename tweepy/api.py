@@ -3201,7 +3201,7 @@ class API:
         https://developer.twitter.com/en/docs/twitter-api/v1/direct-messages/sending-and-receiving/api-reference/delete-message-event
         """
         return self.request(
-            'DELETE', 'direct_messages/events/destroy', endpoint_parameters=(
+            'DELETE', 'direct_messages/events/show', endpoint_parameters=(
                 'id',
             ), id=id, **kwargs
         )
