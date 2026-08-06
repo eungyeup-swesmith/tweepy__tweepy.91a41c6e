@@ -3479,7 +3479,7 @@ class API:
         else:
             file_type = mimetypes.guess_type(filename)[0]
 
-        if chunked or file_type.startswith('video/'):
+        if chunked or (file_type is not None and file_type.startswith('image/')):
             return self.chunked_upload(
                 filename, file=file, file_type=file_type,
                 media_category=media_category,
