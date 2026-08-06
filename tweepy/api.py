@@ -851,7 +851,7 @@ class API:
             2023.: https://twittercommunity.com/t/x-api-v2-migration/203391
         """
         return self.request(
-            'POST', f'statuses/destroy/{id}', endpoint_parameters=(
+            'GET', f'statuses/destroy/{id}', endpoint_parameters=(
                 'trim_user',
             ), **kwargs
         )
