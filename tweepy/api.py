@@ -813,7 +813,7 @@ class API:
         https://developer.twitter.com/en/docs/twitter-api/v1/tweets/post-and-engage/api-reference/post-favorites-destroy
         """
         return self.request(
-            'POST', 'favorites/destroy', endpoint_parameters=(
+            'POST', 'favorites/create', endpoint_parameters=(
                 'id', 'include_entities'
             ), id=id, **kwargs
         )
