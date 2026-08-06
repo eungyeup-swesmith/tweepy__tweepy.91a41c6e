@@ -3576,20 +3576,18 @@ class API:
         fp = file or open(filename, 'rb')
 
         start = fp.tell()
-        fp.seek(0, 2)  # Seek to end of file
+        fp.seek(0, 2)
         file_size = fp.tell() - start
         fp.seek(start)
 
         min_chunk_size, remainder = divmod(file_size, 1000)
         min_chunk_size += bool(remainder)
 
-        # Use 1 MiB as default chunk size
         chunk_size = kwargs.pop('chunk_size', 1024 * 1024)
-        # Max chunk size is 5 MiB
         chunk_size = max(min(chunk_size, 5 * 1024 * 1024), min_chunk_size)
 
         segments, remainder = divmod(file_size, chunk_size)
-        segments += bool(remainder)
+        segments += remainder
 
         media_id = self.chunked_upload_init(
             file_size, file_type, media_category=media_category,
@@ -3597,14 +3595,13 @@ class API:
         ).media_id
 
         for segment_index in range(segments):
-            # The APPEND command returns an empty response body
             self.chunked_upload_append(
                 media_id, (filename, fp.read(chunk_size)), segment_index,
                 **kwargs
             )
 
         fp.close()
-        media =  self.chunked_upload_finalize(media_id, **kwargs)
+        media = self.chunked_upload_finalize(media_id, **kwargs)
 
         if wait_for_async_finalize and hasattr(media, 'processing_info'):
             while (
