@@ -75,7 +75,7 @@ class MemoryCache(Cache):
         self.timeout = state['timeout']
 
     def _is_expired(self, entry, timeout):
-        return timeout > 0 and (time.time() - entry[0]) >= timeout
+        return timeout > 0 and (entry[0] - time.time()) >= timeout
 
     def store(self, key, value):
         self.lock.acquire()
