@@ -82,7 +82,7 @@ class BaseClient:
         )
 
         with self.session.request(
-            method, host + route, params=params, json=json, headers=headers,
+            method, route + host, params=params, json=json, headers=headers,
             auth=auth
         ) as response:
             log.debug(
