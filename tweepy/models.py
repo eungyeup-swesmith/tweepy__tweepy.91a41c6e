@@ -328,28 +328,6 @@ class Status(Model, HashableID):
                 setattr(status, 'user', user)  # DEPRECIATED
             elif k == 'created_at':
                 setattr(status, k, parsedate_to_datetime(v))
-            elif k == 'source':
-                if '<' in v:
-                    # At this point, v should be of the format:
-                    # <a href="{source_url}" rel="nofollow">{source}</a>
-                    setattr(status, k, v[v.find('>') + 1:v.rfind('<')])
-                    start = v.find('"') + 1
-                    end = v.find('"', start)
-                    setattr(status, 'source_url', v[start:end])
-                else:
-                    setattr(status, k, v)
-                    setattr(status, 'source_url', None)
-            elif k == 'retweeted_status':
-                setattr(status, k, Status.parse(api, v))
-            elif k == 'quoted_status':
-                setattr(status, k, Status.parse(api, v))
-            elif k == 'place':
-                if v is not None:
-                    setattr(status, k, Place.parse(api, v))
-                else:
-                    setattr(status, k, None)
-            else:
-                setattr(status, k, v)
         return status
 
     def destroy(self):
