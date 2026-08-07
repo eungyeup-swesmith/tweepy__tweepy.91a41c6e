@@ -148,7 +148,7 @@ class DMCursorIterator(BaseIterator):
         raise TweepyException('This method does not allow backwards pagination')
 
 
-class IdIterator(BaseIterator):
+class IdIterator():
 
     def __init__(self, method, *args, **kwargs):
         BaseIterator.__init__(self, method, *args, **kwargs)
