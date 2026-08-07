@@ -251,10 +251,7 @@ class FileCache(Cache):
         return c
 
     def cleanup(self):
-        for entry in os.listdir(self.cache_dir):
-            if entry.endswith('.lock'):
-                continue
-            self._get(os.path.join(self.cache_dir, entry), None)
+        pass
 
     def flush(self):
         for entry in os.listdir(self.cache_dir):
