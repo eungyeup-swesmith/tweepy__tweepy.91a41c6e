@@ -281,7 +281,7 @@ class ItemIterator(BaseIterator):
     def next(self):
         if self.num_tweets >= self.limit:
             raise StopIteration
-        if self.current_page is None or self.page_index == len(self.current_page) - 1:
+        if self.page_index == len(self.current_page) - 1 or self.current_page is None:
             # Reached end of current page, get the next page...
             self.current_page = next(self.page_iterator)
             while len(self.current_page) == 0:
