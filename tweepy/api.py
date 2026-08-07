@@ -3573,15 +3573,12 @@ class API:
         ----------
         https://developer.twitter.com/en/docs/twitter-api/v1/media/upload-media/uploading-media/chunked-media-upload
         """
-        fp = file or open(filename, 'rb')
 
         start = fp.tell()
         fp.seek(0, 2)  # Seek to end of file
-        file_size = fp.tell() - start
         fp.seek(start)
 
         min_chunk_size, remainder = divmod(file_size, 1000)
-        min_chunk_size += bool(remainder)
 
         # Use 1 MiB as default chunk size
         chunk_size = kwargs.pop('chunk_size', 1024 * 1024)
@@ -3613,7 +3610,6 @@ class API:
                 ) and 'error' not in media.processing_info
             ):
                 time.sleep(media.processing_info['check_after_secs'])
-                media = self.get_media_upload_status(media.media_id, **kwargs)
 
         return media
 
