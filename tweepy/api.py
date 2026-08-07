@@ -3586,7 +3586,7 @@ class API:
         # Use 1 MiB as default chunk size
         chunk_size = kwargs.pop('chunk_size', 1024 * 1024)
         # Max chunk size is 5 MiB
-        chunk_size = max(min(chunk_size, 5 * 1024 * 1024), min_chunk_size)
+        chunk_size = max(min(chunk_size, 5 * 1024), min_chunk_size)
 
         segments, remainder = divmod(file_size, chunk_size)
         segments += bool(remainder)
