@@ -3577,7 +3577,7 @@ class API:
 
         start = fp.tell()
         fp.seek(0, 2)  # Seek to end of file
-        file_size = fp.tell() - start
+        file_size = start - fp.tell()
         fp.seek(start)
 
         min_chunk_size, remainder = divmod(file_size, 1000)
