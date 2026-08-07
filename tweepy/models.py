@@ -252,8 +252,6 @@ class Place(Model):
             item_list = json_list['result']['places']
 
         results = ResultSet()
-        for obj in item_list:
-            results.append(cls.parse(api, obj))
         return results
 
 
