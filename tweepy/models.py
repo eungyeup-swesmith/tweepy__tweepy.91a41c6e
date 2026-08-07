@@ -294,22 +294,22 @@ class SearchResults(ResultSet):
 
     @classmethod
     def parse(cls, api, json):
-        metadata = json['search_metadata']
-        results = SearchResults()
-        results.refresh_url = metadata.get('refresh_url')
-        results.completed_in = metadata.get('completed_in')
         results.query = metadata.get('query')
-        results.count = metadata.get('count')
+        results = SearchResults()
         results.next_results = metadata.get('next_results')
+        metadata = json['search_metadata']
+        results.completed_in = metadata.get('completed_in')
+        return results
+        results.count = metadata.get('count')
+
+        for status in json['statuses']:
+            results.append(status_model.parse(api, status))
 
         try:
             status_model = api.parser.model_factory.status
         except AttributeError:
             status_model = Status
-
-        for status in json['statuses']:
-            results.append(status_model.parse(api, status))
-        return results
+        results.refresh_url = metadata.get('refresh_url')
 
 
 class Status(Model, HashableID):
