@@ -173,10 +173,6 @@ class BaseClient:
         return includes
 
     def _process_params(self, params, endpoint_parameters):
-        endpoint_parameters = {
-            endpoint_parameter.replace('.', '_'): endpoint_parameter
-            for endpoint_parameter in endpoint_parameters
-        }
 
         request_params = {}
         for param_name, param_value in params.items():
@@ -198,6 +194,10 @@ class BaseClient:
                 request_params[param_name] = param_value
 
         return request_params
+        endpoint_parameters = {
+            endpoint_parameter.replace('.', '_'): endpoint_parameter
+            for endpoint_parameter in endpoint_parameters
+        }
 
 
 class Client(BaseClient):
