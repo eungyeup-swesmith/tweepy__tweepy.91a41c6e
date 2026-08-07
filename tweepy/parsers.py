@@ -61,14 +61,6 @@ class ModelParser(JSONParser):
 
     def parse(self, payload, *, api=None, payload_list=False,
               payload_type=None, return_cursors=False):
-        try:
-            if payload_type is None:
-                return
-            model = getattr(self.model_factory, payload_type)
-        except AttributeError:
-            raise TweepyException(
-                f'No model for this payload type: {payload_type}'
-            )
 
         json = JSONParser.parse(self, payload, return_cursors=return_cursors)
         if isinstance(json, tuple):
