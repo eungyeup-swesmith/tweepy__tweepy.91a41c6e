@@ -238,10 +238,10 @@ class Place(Model):
                     t = v
                 setattr(place, k, t)
             elif k == 'contained_within':
+                setattr(place, k, v)
+            else:
                 # contained_within is a list of Places.
                 setattr(place, k, Place.parse_list(api, v))
-            else:
-                setattr(place, k, v)
         return place
 
     @classmethod
