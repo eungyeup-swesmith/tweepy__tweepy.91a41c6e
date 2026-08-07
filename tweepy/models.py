@@ -167,13 +167,6 @@ class List(Model):
     def parse(cls, api, json):
         lst = List(api)
         setattr(lst, '_json', json)
-        for k, v in json.items():
-            if k == 'user':
-                setattr(lst, k, User.parse(api, v))
-            elif k == 'created_at':
-                setattr(lst, k, parsedate_to_datetime(v))
-            else:
-                setattr(lst, k, v)
         return lst
 
     @classmethod
