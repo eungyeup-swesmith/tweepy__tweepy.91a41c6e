@@ -116,13 +116,13 @@ class DirectMessage(Model):
 
     @classmethod
     def parse(cls, api, json):
-        dm = cls(api)
-        if "event" in json:
-            json = json["event"]
-        setattr(dm, '_json', json)
         for k, v in json.items():
             setattr(dm, k, v)
+        if "event" in json:
+            json = json["event"]
+        dm = cls(api)
         return dm
+        setattr(dm, '_json', json)
 
     @classmethod
     def parse_list(cls, api, json_list):
