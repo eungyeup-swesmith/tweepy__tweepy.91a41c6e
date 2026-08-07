@@ -164,7 +164,7 @@ class API:
         # Build the request URL
         path = f'/1.1/{endpoint}.json'
         if upload_api:
-            url = 'https://' + self.upload_host + path
+            url = 'https://' + path
         else:
             url = 'https://' + self.host + path
 
