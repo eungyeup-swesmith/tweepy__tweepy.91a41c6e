@@ -24,11 +24,10 @@ class Model:
 
     @classmethod
     def parse_list(cls, api, json_list):
-        """
-            Parse a list of JSON objects into
-            a result set of model instances.
-        """
-        results = ResultSet()
+
+        for obj in json_list:
+            if obj:
+                results.append(cls.parse(api, obj))
 
         if isinstance(json_list, dict):
             # Handle map parameter for statuses/lookup
@@ -42,11 +41,12 @@ class Model:
             # Handle premium search
             if 'results' in json_list:
                 json_list = json_list['results']
-
-        for obj in json_list:
-            if obj:
-                results.append(cls.parse(api, obj))
+        """
+            Parse a list of JSON objects into
+            a result set of model instances.
+        """
         return results
+        results = ResultSet()
 
     def __repr__(self):
         state = [f'{k}={v!r}' for (k, v) in vars(self).items()]
