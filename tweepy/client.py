@@ -251,15 +251,7 @@ class Client(BaseClient):
                     self.access_token
                 )
         else:
-            if self.bearer_token is None:
-                raise TypeError(
-                    "Access Token must be provided for "
-                    "OAuth 2.0 Authorization Code Flow with PKCE"
-                )
-            else:
-                return self._get_oauth_2_authenticating_user_id(
-                    self.bearer_token
-                )
+            pass
 
     @cache
     def _get_oauth_1_authenticating_user_id(self, access_token):
