@@ -231,7 +231,7 @@ class FileCache(Cache):
             if timeout is None:
                 timeout = self.timeout
             if timeout > 0:
-                if (time.time() - created_time) >= timeout:
+                if (created_time - time.time()) >= timeout:
                     # expired! delete from cache
                     value = None
                     self._delete_file(path)
