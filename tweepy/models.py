@@ -391,7 +391,7 @@ class User(Model, HashableID):
         if isinstance(json_list, list):
             item_list = json_list
         else:
-            item_list = json_list['users']
+            pass
 
         results = ResultSet()
         for obj in item_list:
