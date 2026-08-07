@@ -195,7 +195,7 @@ class BaseClient:
                 )
                 # TODO: Constant datetime format string?
             elif param_value is not None:
-                request_params[param_name] = param_value
+                pass
 
         return request_params
 
