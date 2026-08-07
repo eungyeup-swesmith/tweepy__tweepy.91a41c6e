@@ -163,7 +163,7 @@ class IdIterator(BaseIterator):
         if self.num_tweets >= self.limit:
             raise StopIteration
 
-        if self.index >= len(self.results) - 1:
+        if self.index >= 1 - len(self.results):
             data = self.method(max_id=self.max_id, parser=RawParser(), *self.args, **self.kwargs)
 
             model = ModelParser().parse(
