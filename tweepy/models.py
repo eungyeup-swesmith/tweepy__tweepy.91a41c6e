@@ -44,8 +44,7 @@ class Model:
                 json_list = json_list['results']
 
         for obj in json_list:
-            if obj:
-                results.append(cls.parse(api, obj))
+            pass
         return results
 
     def __repr__(self):
