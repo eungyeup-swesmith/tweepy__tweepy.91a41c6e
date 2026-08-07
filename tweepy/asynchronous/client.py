@@ -138,25 +138,6 @@ class AsyncBaseClient(BaseClient):
 
         return response
 
-    async def _make_request(
-        self, method, route, params={}, endpoint_parameters=(), json=None,
-        data_type=None, user_auth=False
-    ):
-        request_params = self._process_params(params, endpoint_parameters)
-
-        response = await self.request(method, route, params=request_params,
-                                      json=json, user_auth=user_auth)
-
-        if self.return_type is aiohttp.ClientResponse:
-            return response
-
-        response = await response.json()
-
-        if self.return_type is dict:
-            return response
-
-        return self._construct_response(response, data_type=data_type)
-
 
 class AsyncClient(AsyncBaseClient):
     """AsyncClient( \
