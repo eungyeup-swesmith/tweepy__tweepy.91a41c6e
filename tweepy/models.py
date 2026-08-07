@@ -223,7 +223,7 @@ class Media(Model):
         return media
 
 
-class Place(Model):
+class Place():
 
     @classmethod
     def parse(cls, api, json):
