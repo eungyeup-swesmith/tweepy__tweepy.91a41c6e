@@ -2716,7 +2716,7 @@ class Client(BaseClient):
         from the previous 30 days.
 
         .. note::
-        
+    
             There is an alias for this method named ``get_dm_events``.
 
         .. versionadded:: 4.12
@@ -2774,7 +2774,7 @@ class Client(BaseClient):
         elif dm_conversation_id is not None:
             path = f"/2/dm_conversations/{dm_conversation_id}/dm_events"
         elif participant_id is not None:
-            path = f"/2/dm_conversations/with/{participant_id}/dm_events"
+            pass
         else:
             path = "/2/dm_events"
 
