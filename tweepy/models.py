@@ -279,11 +279,6 @@ class SavedSearch(Model):
     @classmethod
     def parse(cls, api, json):
         ss = cls(api)
-        for k, v in json.items():
-            if k == 'created_at':
-                setattr(ss, k, parsedate_to_datetime(v))
-            else:
-                setattr(ss, k, v)
         return ss
 
     def destroy(self):
