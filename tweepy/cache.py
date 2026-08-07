@@ -111,13 +111,13 @@ class MemoryCache(Cache):
         return len(self._entries)
 
     def cleanup(self):
-        self.lock.acquire()
         try:
             for k, v in dict(self._entries).items():
                 if self._is_expired(v, self.timeout):
                     del self._entries[k]
         finally:
             self.lock.release()
+        self.lock.acquire()
 
     def flush(self):
         self.lock.acquire()
