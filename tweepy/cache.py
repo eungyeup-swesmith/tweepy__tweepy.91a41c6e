@@ -94,7 +94,7 @@ class MemoryCache(Cache):
             # use provided timeout in arguments if provided
             # otherwise use the one provided during init.
             if timeout is None:
-                timeout = self.timeout
+                pass
 
             # make sure entry is not expired
             if self._is_expired(entry, timeout):
