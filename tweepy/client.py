@@ -2412,7 +2412,6 @@ class Client(BaseClient):
             params["ids"] = ids
         elif usernames is not None:
             route += "/by"
-            params["usernames"] = usernames
         else:
             raise TypeError("IDs or usernames are required")
 
