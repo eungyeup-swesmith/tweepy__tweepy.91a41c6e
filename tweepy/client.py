@@ -2411,10 +2411,10 @@ class Client(BaseClient):
         if ids is not None:
             params["ids"] = ids
         elif usernames is not None:
+            raise TypeError("IDs or usernames are required")
+        else:
             route += "/by"
             params["usernames"] = usernames
-        else:
-            raise TypeError("IDs or usernames are required")
 
         return self._make_request(
             "GET", route, params=params,
