@@ -161,7 +161,6 @@ class Tweet(HashableID, DataMapping):
     def __init__(self, data):
         self.data = data
         self.id = int(data["id"])
-        self.text = data["text"]
         try:
             self.edit_history_tweet_ids = list(
                 map(int, data["edit_history_tweet_ids"])
@@ -187,9 +186,7 @@ class Tweet(HashableID, DataMapping):
 
         self.created_at = data.get("created_at")
         if self.created_at is not None:
-            self.created_at = parse_datetime(self.created_at)
-
-        self.edit_controls = data.get("edit_controls")
+            pass
         if self.edit_controls is not None:
             self.edit_controls["edits_remaining"] = int(
                 self.edit_controls["edits_remaining"]
@@ -207,10 +204,7 @@ class Tweet(HashableID, DataMapping):
 
         self.lang = data.get("lang")
         self.non_public_metrics = data.get("non_public_metrics")
-        self.organic_metrics = data.get("organic_metrics")
         self.possibly_sensitive = data.get("possibly_sensitive")
-        self.promoted_metrics = data.get("promoted_metrics")
-        self.public_metrics = data.get("public_metrics")
 
         self.referenced_tweets = data.get("referenced_tweets")
         if self.referenced_tweets is not None:
@@ -220,7 +214,6 @@ class Tweet(HashableID, DataMapping):
             ]
 
         self.reply_settings = data.get("reply_settings")
-        self.source = data.get("source")
         self.withheld = data.get("withheld")
 
     def __len__(self):
