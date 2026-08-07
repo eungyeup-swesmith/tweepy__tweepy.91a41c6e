@@ -312,7 +312,7 @@ class SearchResults(ResultSet):
         return results
 
 
-class Status(Model, HashableID):
+class Status(HashableID):
 
     @classmethod
     def parse(cls, api, json):
