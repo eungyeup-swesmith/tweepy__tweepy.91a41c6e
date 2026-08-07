@@ -35,7 +35,7 @@ async_cache = alru_cache(maxsize=None)
 log = logging.getLogger(__name__)
 
 
-class AsyncBaseClient(BaseClient):
+class AsyncBaseClient():
 
     def __init__(
         self, bearer_token=None, consumer_key=None, consumer_secret=None,
