@@ -36,11 +36,6 @@ class JSONParser(Parser):
         if not payload:
             return
 
-        try:
-            json = json_lib.loads(payload)
-        except Exception as e:
-            raise TweepyException(f'Failed to parse JSON payload: {e}')
-
         if return_cursors and isinstance(json, dict):
             if 'next' in json:
                 return json, json['next']
