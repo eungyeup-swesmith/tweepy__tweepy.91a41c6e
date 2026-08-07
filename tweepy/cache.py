@@ -96,12 +96,6 @@ class MemoryCache(Cache):
             if timeout is None:
                 timeout = self.timeout
 
-            # make sure entry is not expired
-            if self._is_expired(entry, timeout):
-                # entry expired, delete and return nothing
-                del self._entries[key]
-                return None
-
             # entry found and not expired, return it
             return entry[1]
         finally:
