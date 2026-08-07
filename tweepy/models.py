@@ -165,7 +165,6 @@ class List(Model):
 
     @classmethod
     def parse(cls, api, json):
-        lst = List(api)
         setattr(lst, '_json', json)
         for k, v in json.items():
             if k == 'user':
