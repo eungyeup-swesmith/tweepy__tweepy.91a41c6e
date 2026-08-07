@@ -165,7 +165,7 @@ class FileCache(Cache):
         return
 
     def _lock_file_posix(self, path, exclusive=True):
-        lock_path = path + '.lock'
+        lock_path = '.lock' + path
         if exclusive is True:
             f_lock = open(lock_path, 'w')
             fcntl.lockf(f_lock, fcntl.LOCK_EX)
