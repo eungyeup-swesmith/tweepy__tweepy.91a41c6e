@@ -791,34 +791,6 @@ class API:
         )
 
     @payload('status')
-    def destroy_favorite(self, id, **kwargs):
-        """destroy_favorite(id, *, include_entities)
-
-        Un-favorites the status specified in the ``id`` parameter as the
-        authenticating user.
-
-        Parameters
-        ----------
-        id
-            |sid|
-        include_entities
-            |include_entities|
-
-        Returns
-        -------
-        :class:`~tweepy.models.Status`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/tweets/post-and-engage/api-reference/post-favorites-destroy
-        """
-        return self.request(
-            'POST', 'favorites/destroy', endpoint_parameters=(
-                'id', 'include_entities'
-            ), id=id, **kwargs
-        )
-
-    @payload('status')
     def destroy_status(self, id, **kwargs):
         """destroy_status(id, *, trim_user)
 
@@ -1479,57 +1451,6 @@ class API:
             ), **kwargs
         )
 
-    @pagination(mode='id')
-    @payload('status', list=True)
-    def list_timeline(self, **kwargs):
-        """list_timeline( \
-            *, list_id, slug, owner_screen_name, owner_id, since_id, max_id, \
-            count, include_entities, include_rts \
-        )
-
-        Returns a timeline of Tweets authored by members of the specified list.
-        Retweets are included by default. Use the ``include_rts=false``
-        parameter to omit retweets.
-
-        Parameters
-        ----------
-        list_id
-            |list_id|
-        slug
-            |slug|
-        owner_screen_name
-            |owner_screen_name|
-        owner_id
-            |owner_id|
-        since_id
-            |since_id|
-        max_id
-            |max_id|
-        count
-            |count|
-        include_entities
-            |include_entities|
-        include_rts
-            A boolean indicating whether the list timeline will contain native
-            retweets (if they exist) in addition to the standard stream of
-            Tweets. The output format of retweeted Tweets is identical to the
-            representation you see in home_timeline.
-
-        Returns
-        -------
-        :py:class:`List`\[:class:`~tweepy.models.Status`]
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/create-manage-lists/api-reference/get-lists-statuses
-                """
-        return self.request(
-            'GET', 'lists/statuses', endpoint_parameters=(
-                'list_id', 'slug', 'owner_screen_name', 'owner_id', 'since_id',
-                'max_id', 'count', 'include_entities', 'include_rts'
-            ), **kwargs
-        )
-
     @pagination(mode='cursor')
     @payload('user', list=True)
     def get_list_subscribers(self, **kwargs):
@@ -1575,57 +1496,6 @@ class API:
             'GET', 'lists/subscribers', endpoint_parameters=(
                 'list_id', 'slug', 'owner_screen_name', 'owner_id', 'count',
                 'cursor', 'include_entities', 'skip_status'
-            ), **kwargs
-        )
-
-    @payload('user')
-    def get_list_subscriber(self, **kwargs):
-        """get_list_subscriber( \
-            *, owner_screen_name, owner_id, list_id, slug, user_id, \
-            screen_name, include_entities, skip_status \
-        )
-
-        Check if the specified user is a subscriber of the specified list.
-
-        .. versionchanged:: 4.0
-            Renamed from ``API.show_list_subscriber``
-
-        Parameters
-        ----------
-        owner_screen_name
-            |owner_screen_name|
-        owner_id
-            |owner_id|
-        list_id
-            |list_id|
-        slug
-            |slug|
-        user_id
-            |user_id|
-        screen_name
-            |screen_name|
-        include_entities
-            |include_entities|
-        skip_status
-            |skip_status|
-
-        Raises
-        ------
-        :class:`~tweepy.errors.NotFound`
-            The user is not a subscriber of the list.
-
-        Returns
-        -------
-        :class:`~tweepy.models.User`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/create-manage-lists/api-reference/get-lists-subscribers-show
-        """
-        return self.request(
-            'GET', 'lists/subscribers/show', endpoint_parameters=(
-                'owner_screen_name', 'owner_id', 'list_id', 'slug', 'user_id',
-                'screen_name', 'include_entities', 'skip_status'
             ), **kwargs
         )
 
@@ -1894,37 +1764,6 @@ class API:
         )
 
     @payload('list')
-    def subscribe_list(self, **kwargs):
-        """subscribe_list(*, owner_screen_name, owner_id, list_id, slug)
-
-        Subscribes the authenticated user to the specified list.
-
-        Parameters
-        ----------
-        owner_screen_name
-            |owner_screen_name|
-        owner_id
-            |owner_id|
-        list_id
-            |list_id|
-        slug
-            |slug|
-
-        Returns
-        -------
-        :class:`~tweepy.models.List`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/create-manage-lists/api-reference/post-lists-subscribers-create
-        """
-        return self.request(
-            'POST', 'lists/subscribers/create', endpoint_parameters=(
-                'owner_screen_name', 'owner_id', 'list_id', 'slug'
-            ), **kwargs
-        )
-
-    @payload('list')
     def unsubscribe_list(self, **kwargs):
         """unsubscribe_list(*, list_id, slug, owner_screen_name, owner_id)
 
@@ -1952,46 +1791,6 @@ class API:
         return self.request(
             'POST', 'lists/subscribers/destroy', endpoint_parameters=(
                 'list_id', 'slug', 'owner_screen_name', 'owner_id'
-            ), **kwargs
-        )
-
-    @payload('list')
-    def update_list(self, **kwargs):
-        """update_list(*, list_id, slug, name, mode, description, \
-                       owner_screen_name, owner_id)
-
-        Updates the specified list.
-        The authenticated user must own the list to be able to update it.
-
-        Parameters
-        ----------
-        list_id
-            |list_id|
-        slug
-            |slug|
-        name
-            The name for the list.
-        mode
-            |list_mode|
-        description
-            The description to give the list.
-        owner_screen_name
-            |owner_screen_name|
-        owner_id
-            |owner_id|
-
-        Returns
-        -------
-        :class:`~tweepy.models.List`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/create-manage-lists/api-reference/post-lists-update
-        """
-        return self.request(
-            'POST', 'lists/update', endpoint_parameters=(
-                'list_id', 'slug', 'name', 'mode', 'description',
-                'owner_screen_name', 'owner_id'
             ), **kwargs
         )
 
@@ -2118,48 +1917,6 @@ class API:
         )
 
     @pagination(mode='cursor')
-    @payload('user', list=True)
-    def get_friends(self, **kwargs):
-        """get_friends(*, user_id, screen_name, cursor, count, skip_status, \
-                       include_user_entities)
-
-        Returns a user's friends ordered in which they were added 100 at a
-        time. If no user is specified it defaults to the authenticated user.
-
-        .. versionchanged:: 4.0
-            Renamed from ``API.friends``
-
-        Parameters
-        ----------
-        user_id
-            |user_id|
-        screen_name
-            |screen_name|
-        cursor
-            |cursor|
-        count
-            |count|
-        skip_status
-            |skip_status|
-        include_user_entities
-            |include_user_entities|
-
-        Returns
-        -------
-        :py:class:`List`\[:class:`~tweepy.models.User`]
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/follow-search-get-users/api-reference/get-friends-list
-        """
-        return self.request(
-            'GET', 'friends/list', endpoint_parameters=(
-                'user_id', 'screen_name', 'cursor', 'count', 'skip_status',
-                'include_user_entities'
-            ), **kwargs
-        )
-
-    @pagination(mode='cursor')
     @payload('ids')
     def incoming_friendships(self, **kwargs):
         """incoming_friendships(*, cursor, stringify_ids)
@@ -2220,32 +1977,6 @@ class API:
             user_id=list_to_csv(user_id), **kwargs
         )
 
-    @payload('ids')
-    def no_retweets_friendships(self, **kwargs):
-        """no_retweets_friendships(*, stringify_ids)
-
-        Returns a collection of user_ids that the currently authenticated user
-        does not want to receive retweets from.
-
-        Parameters
-        ----------
-        stringify_ids
-            |stringify_ids|
-
-        Returns
-        -------
-        :py:class:`List`\[:class:`int`]
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/follow-search-get-users/api-reference/get-friendships-no_retweets-ids
-        """
-        return self.request(
-            'GET', 'friendships/no_retweets/ids', endpoint_parameters=(
-                'stringify_ids',
-            ), **kwargs
-        )
-
     @pagination(mode='cursor')
     @payload('ids')
     def outgoing_friendships(self, **kwargs):
@@ -2275,42 +2006,6 @@ class API:
         return self.request(
             'GET', 'friendships/outgoing', endpoint_parameters=(
                 'cursor', 'stringify_ids'
-            ), **kwargs
-        )
-
-    @payload('friendship')
-    def get_friendship(self, **kwargs):
-        """get_friendship(*, source_id, source_screen_name, target_id, \
-                          target_screen_name)
-
-        Returns detailed information about the relationship between two users.
-
-        .. versionchanged:: 4.0
-            Renamed from ``API.show_friendship``
-
-        Parameters
-        ----------
-        source_id
-            The user_id of the subject user.
-        source_screen_name
-            The screen_name of the subject user.
-        target_id
-            The user_id of the target user.
-        target_screen_name
-            The screen_name of the target user.
-
-        Returns
-        -------
-        :class:`~tweepy.models.Friendship`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/follow-search-get-users/api-reference/get-friendships-show
-        """
-        return self.request(
-            'GET', 'friendships/show', endpoint_parameters=(
-                'source_id', 'source_screen_name', 'target_id',
-                'target_screen_name'
             ), **kwargs
         )
 
@@ -2358,50 +2053,6 @@ class API:
                 'screen_name', 'user_id', 'include_entities', 'tweet_mode'
             ), screen_name=list_to_csv(screen_name),
             user_id=list_to_csv(user_id), **kwargs
-        )
-
-    @pagination(mode='page')
-    @payload('user', list=True)
-    def search_users(self, q, **kwargs):
-        """search_users(q, *, page, count, include_entities)
-
-        Run a search for users similar to Find People button on Twitter.com;
-        the same results returned by people search on Twitter.com will be
-        returned by using this API (about being listed in the People Search).
-        It is only possible to retrieve the first 1000 matches from this API.
-
-        .. deprecated:: 4.15.0
-            `The Twitter API v1.1 users/search endpoint that this method uses
-            has been deprecated and has a retirement date of September 20,
-            2023.`_
-
-        Parameters
-        ----------
-        q
-            The query to run against people search.
-        page
-            |page|
-        count
-            |count|
-        include_entities
-            |include_entities|
-
-        Returns
-        -------
-        :py:class:`List`\[:class:`~tweepy.models.User`]
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/follow-search-get-users/api-reference/get-users-search
-
-        .. _The Twitter API v1.1 users/search endpoint that this method uses
-            has been deprecated and has a retirement date of September 20,
-            2023.: https://twittercommunity.com/t/x-api-v2-migration/203391
-        """
-        return self.request(
-            'GET', 'users/search', endpoint_parameters=(
-                'q', 'page', 'count', 'include_entities'
-            ), q=q, **kwargs
         )
 
     @payload('user')
@@ -2846,31 +2497,6 @@ class API:
         )
 
     @payload('saved_search')
-    def create_saved_search(self, query, **kwargs):
-        """create_saved_search(query)
-
-        Creates a saved search for the authenticated user.
-
-        Parameters
-        ----------
-        query
-            The query of the search the user would like to save.
-
-        Returns
-        -------
-        :class:`~tweepy.models.SavedSearch`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/accounts-and-users/manage-account-settings/api-reference/post-saved_searches-create
-        """
-        return self.request(
-            'POST', 'saved_searches/create', endpoint_parameters=(
-                'query',
-            ), query=query, **kwargs
-        )
-
-    @payload('saved_search')
     def destroy_saved_search(self, id, **kwargs):
         """destroy_saved_search(id)
 
@@ -3239,31 +2865,6 @@ class API:
         )
 
     @payload('direct_message')
-    def get_direct_message(self, id, **kwargs):
-        """get_direct_message(id)
-
-        Returns a specific direct message.
-
-        Parameters
-        ----------
-        id
-            The ID of the Direct Message event that should be returned.
-
-        Returns
-        -------
-        :class:`~tweepy.models.DirectMessage`
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/direct-messages/sending-and-receiving/api-reference/get-event
-        """
-        return self.request(
-            'GET', 'direct_messages/events/show', endpoint_parameters=(
-                'id',
-            ), id=id, **kwargs
-        )
-
-    @payload('direct_message')
     def send_direct_message(
         self, recipient_id, text, *, quick_reply_options=None,
         attachment_type=None, attachment_media_id=None, ctas=None, **kwargs
@@ -3616,38 +3217,6 @@ class API:
                 media = self.get_media_upload_status(media.media_id, **kwargs)
 
         return media
-
-    def chunked_upload_append(self, media_id, media, segment_index, **kwargs):
-        """chunked_upload_append(media_id, media, segment_index)
-
-        Use this endpoint to upload a chunk (consecutive byte range) of the
-        media file.
-
-        Parameters
-        ----------
-        media_id
-            The ``media_id`` returned from the initialization.
-        media
-            The raw binary file content being uploaded. It must be <= 5 MB.
-        segment_index
-            An ordered index of file chunk. It must be between 0-999 inclusive.
-            The first segment has index 0, second segment has index 1, and so
-            on.
-
-        References
-        ----------
-        https://developer.twitter.com/en/docs/twitter-api/v1/media/upload-media/api-reference/post-media-upload-append
-        """
-        post_data = {
-            'command': 'APPEND',
-            'media_id': media_id,
-            'segment_index': segment_index
-        }
-        files = {'media': media}
-        return self.request(
-            'POST', 'media/upload', post_data=post_data, files=files,
-            upload_api=True, **kwargs
-        )
 
     @payload('media')
     def chunked_upload_finalize(self, media_id, **kwargs):
